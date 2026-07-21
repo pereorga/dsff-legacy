@@ -1,0 +1,9 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: .docker/Dockerfile
+    image: dsff-docker
+    container_name: dsff-web
+    ports:
+      - ${PORT:-80}:80

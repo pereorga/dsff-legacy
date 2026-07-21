@@ -1,0 +1,285 @@
+/**
+ * Main stylesheet for DSFF.
+ *
+ * This overrides some Bootstrap 4 styles with custom styles.
+ */
+
+/* Bootstrap 4 CSS (bootstrap@4.6.2), processed with PurgeCSS to remove unused styles. */
+@import url("bootstrap4.purged.css");
+
+/* Include Tom Select CSS file for Bootstrap 4. */
+@import url("../../node_modules/tom-select/dist/css/tom-select.bootstrap4.css");
+
+:root {
+  --color-primary: #760c28;
+  --color-primary-light: #fcd18b;
+  --focus-shadow: 0 0 0 0.2rem rgb(118 12 40 / 15%);
+}
+
+.container {
+  max-width: 960px;
+}
+
+.navbar-dark {
+  background: var(--color-primary);
+
+  .navbar-nav a.nav-link {
+    color: #fff;
+
+    &:focus,
+    &:hover {
+      color: var(--color-primary-light);
+    }
+  }
+}
+
+abbr[title] {
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+article {
+  &.concepte,
+  &.frase {
+    margin-bottom: 2.5rem;
+  }
+
+  &.abreviatures {
+    h2 {
+      margin-top: 2rem;
+      font-size: 1rem;
+    }
+
+    h1 + h2 {
+      margin-top: 0;
+    }
+  }
+}
+
+hr {
+  margin-bottom: 2.5rem;
+}
+
+.concepte {
+  &:has(.accepcio) .frase {
+    margin-left: 1rem;
+  }
+
+  .frase > div + p,
+  .frase > p:first-child {
+    text-indent: -1rem;
+  }
+}
+
+.accepcio {
+  margin-bottom: 0.5rem;
+}
+
+.frase {
+  p {
+    padding-left: 1rem;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 + p,
+  h2 + div + p {
+    text-indent: -1rem;
+  }
+}
+
+b,
+strong,
+a {
+  font-weight: 600;
+}
+
+a {
+  &,
+  &:hover,
+  &:focus {
+    color: var(--color-primary);
+  }
+
+  &.navbar-brand {
+    margin-right: 0;
+    font-size: 13px;
+    font-weight: inherit;
+
+    @media (width >= 370px) {
+      font-size: 1rem;
+    }
+
+    @media (width >= 490px) {
+      font-size: 1.25rem;
+    }
+  }
+
+  &.concepte {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  &.nav-link:first-child {
+    @media (width <= 991px) {
+      padding-top: 1rem;
+    }
+  }
+}
+
+.letters a {
+  display: inline-block;
+  margin-right: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.entry p a {
+  font-weight: inherit;
+  color: inherit;
+}
+
+h1 {
+  font-size: 2rem;
+
+  &.concepte {
+    font-size: 1.2rem;
+  }
+}
+
+h2 {
+  &.concepte {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+
+    a {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    & + div {
+      margin-top: -5px;
+    }
+  }
+}
+
+.simbol {
+  display: inline-block;
+  width: 1.125rem;
+}
+
+.simbol-punt {
+  padding-left: 3px;
+}
+
+.btn-primary {
+  color: #fff !important;
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.form-control:focus,
+.form-check-input:focus,
+.custom-select:focus,
+.focus .ts-control {
+  border-color: #ced4da;
+  box-shadow: var(--focus-shadow);
+}
+
+.btn:focus,
+.btn.active:focus {
+  outline: 0;
+  box-shadow: var(--focus-shadow);
+}
+
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: var(--focus-shadow) !important;
+}
+
+.navbar-toggler:focus-visible,
+.navbar-toggler:focus {
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgb(252 209 139 / 50%);
+}
+
+.search-section {
+  margin-bottom: 1rem;
+}
+
+table {
+  &.simbols,
+  &.fonts {
+    tr td:first-child {
+      width: 4rem;
+      vertical-align: top;
+    }
+  }
+
+  &.categories,
+  &.dialectes {
+    tr td:first-child {
+      width: 8rem;
+    }
+  }
+}
+
+.ts-dropdown [data-selectable] .highlight {
+  font-weight: 700;
+  background: unset;
+}
+
+.ts-wrapper.single {
+  .ts-control {
+    &:not(.rtl)::after {
+      right: 0.75rem;
+    }
+
+    &,
+    input {
+      cursor: unset;
+    }
+
+    input::placeholder {
+      color: #6c757d;
+      opacity: 1;
+    }
+  }
+}
+
+.ts-control,
+.ts-control input,
+.ts-dropdown {
+  color: #495057;
+}
+
+#cerca-concepte {
+  color: #6c757d;
+  background: #fff;
+}
+
+.pagination {
+  &:has(a[rel*="prev"]) {
+    margin-left: -0.75rem;
+  }
+
+  li {
+    a {
+      padding: 0.5rem 0.75rem;
+    }
+
+    span {
+      padding: 0.5rem 0;
+    }
+  }
+}

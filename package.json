@@ -1,0 +1,19 @@
+{
+  "name": "dsff-legacy",
+  "type": "module",
+  "description": "Diccionari de Sinònims de Frases Fetes (DSFF)",
+  "author": "Pere Orga Esteve <pere@orga.cat>",
+  "homepage": "https://dsff.uab.cat/",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "build:assets": "npm run build:css && npm run build:js",
+    "build:css": "esbuild public/css/main.css --bundle --minify --outfile=public/css/main.min.css",
+    "build:js": "npm run build:main-js && npm run build:search-js",
+    "build:main-js": "esbuild public/js/main.js --bundle --minify --outfile=public/js/main.min.js",
+    "build:search-js": "esbuild public/js/search.js --bundle --minify --outfile=public/js/search.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "tom-select": "2.4.3"
+  }
+}
